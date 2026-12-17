@@ -1,5 +1,5 @@
 {
   "itemGroup.cccompanion": "Example Mod Tab",
   "block.cccompanion.example_block": "Example Block",
-  "item.cccompanion.example_item": "Example Item"
+  "item.cccompanion.example_food_item": "Example Food Item"
 }

@@ -124,13 +124,14 @@ dependencies {
     // For more info:
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
-    api 'curse.maven:ftb-quests-forge-289412:10134835' // FTB-QUESTS | PROJECTID:FILEID
-    api 'curse.maven:project-889915:10118842' // FTB XMod Compat
-    api 'curse.maven:ftb-library-forge-404465:10116940' // FTB Library
-    api 'curse.maven:ftb-teams-forge-404468:9434081' // FTB Teams
+    compileOnly 'curse.maven:ftb-quests-forge-289412:10134835' // FTB-QUESTS | PROJECTID:FILEID
+    compileOnly 'curse.maven:project-889915:10118842' // FTB XMod Compat
+    compileOnly 'curse.maven:ftb-library-forge-404465:10116940' // FTB Library
+    compileOnly 'curse.maven:ftb-teams-forge-404468:9434081' // FTB Teams
 }
 
-// This block of code expands all declared replace properties in the specified resource targets.
+// Dunno why this breaks when using /main/resources instead of /main/templates
+/*// This block of code expands all declared replace properties in the specified resource targets.
 // A missing property will result in an error. Properties are expanded using ${} Groovy notation.
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
     var replaceProperties = [minecraft_version      : minecraft_version,
@@ -149,12 +150,34 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
     from "src/main/templates"
     into "build/generated/sources/modMetadata"
 }
-
 // Include the output of "generateModMetadata" as an input directory for the build
 // this works with both building through Gradle and the IDE.
 sourceSets.main.resources.srcDir generateModMetadata
 // To avoid having to run "generateModMetadata" manually, make it run on every project reload
 neoForge.ideSyncTask generateModMetadata
+
+*/
+
+// this works fine for /main/resources so thats what we'll use
+processResources {
+    var replaceProperties = [minecraft_version      : minecraft_version,
+                             minecraft_version_range: minecraft_version_range,
+                             neo_version            : neo_version,
+                             neo_version_range      : neo_version_range,
+                             loader_version_range   : loader_version_range,
+                             mod_id                 : mod_id,
+                             mod_name               : mod_name,
+                             mod_license            : mod_license,
+                             mod_version            : mod_version,
+                             mod_authors            : mod_authors,
+                             mod_description        : mod_description]
+
+    filesMatching("META-INF/neoforge.mods.toml") {
+        expand replaceProperties
+    }
+    
+    inputs.properties replaceProperties
+}
 
 // Example configuration to allow publishing using the maven-publish plugin
 publishing {

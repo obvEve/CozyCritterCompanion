@@ -22,6 +22,6 @@ public class Config {
 
     @SubscribeEvent
     static void onLoad(final ModConfigEvent event) {
-        // boolean = LOG_DIRT_BLOCK.get();
+        //boolean = LOG_DIRT_BLOCK.get();
     }
 }
