@@ -25,11 +25,13 @@ public class InitialStartScreen extends Screen {
     {
         HasFinishedSetup = false;
         for (InitialStartScreens screen : InitialStartScreens.values()) {
-            if (CurrentSetupStage > screen.ordinal())
+            if (CurrentSetupStage >= screen.ordinal())
                 continue;
             
             if (!ModList.get().isLoaded(screen.getRequiredMod()))
                 continue;
+            
+            CurrentSetupStage = screen.ordinal();
             
             switch (screen) {
                 case GENDER -> {
