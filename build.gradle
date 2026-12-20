@@ -128,6 +128,7 @@ dependencies {
     compileOnly 'curse.maven:project-889915:10118842' // FTB XMod Compat
     compileOnly 'curse.maven:ftb-library-forge-404465:10116940' // FTB Library
     compileOnly 'curse.maven:ftb-teams-forge-404468:9434081' // FTB Teams
+    compileOnly 'curse.maven:female-gender-neoforge-481655:5579007'
 }
 
 // Dunno why this breaks when using /main/resources instead of /main/templates
