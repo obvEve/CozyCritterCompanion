@@ -11,6 +11,7 @@ import net.neoforged.fml.ModList;
 
 /**
  * Screen handling for the initial start to config some things. Only shows up the first time a player joins any world.
+ * TODO: Maybe straight up convert this to a base instead of the only one, to better handle it?
  */
 public class InitialStartScreen extends Screen {
     public static boolean HasFinishedSetup;
