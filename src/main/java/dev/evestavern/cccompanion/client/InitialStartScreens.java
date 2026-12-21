@@ -1,25 +1,27 @@
 package dev.evestavern.cccompanion.client;
 
-import dev.evestavern.cccompanion.client.gui.InitialStartScreen;
-import java.util.function.Consumer;
+import dev.evestavern.cccompanion.client.gui.GenderStartScreen;
+import dev.evestavern.cccompanion.client.gui.InitialStartScreenBase;
+
+import java.util.function.Supplier;
 
 public enum InitialStartScreens {
-    GENDER("wildfire_gender", null),
+    GENDER("wildfire_gender", GenderStartScreen::new),
     IRIS_SHADERS("iris", null);
 
     private final String requiredMod;
-    private final Consumer<?> consumer;
+    private final Supplier<InitialStartScreenBase> constructor;
 
-    InitialStartScreens(String requiredMod, Consumer<InitialStartScreen> interfaceConsumer) {
+    InitialStartScreens(String requiredMod, Supplier<InitialStartScreenBase> constructor) {
         this.requiredMod = requiredMod;
-        this.consumer = interfaceConsumer;
+        this.constructor = constructor;
     }
 
     public String getRequiredMod() {
         return requiredMod;
     }
 
-    public Consumer<?> getConsumer() {
-        return consumer;
+    public Supplier<InitialStartScreenBase> getConstructor() {
+        return constructor;
     }
 }

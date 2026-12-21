@@ -2,10 +2,10 @@ package dev.evestavern.cccompanion.client;
 
 import com.mojang.logging.LogUtils;
 import dev.evestavern.cccompanion.CompanionMod;
-import dev.evestavern.cccompanion.client.gui.InitialStartScreen;
+import dev.evestavern.cccompanion.client.gui.InitialStartScreenBase;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.network.chat.Component;
+import net.minecraft.client.gui.screens.Screen;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
@@ -34,7 +34,9 @@ public class CompanionClient {
     public static void onJoinedWorld(LevelEvent.Load event) {
         if (InitialStartScreenShouldShow && event.getLevel().isClientSide()) {
             Minecraft.getInstance().execute(() -> {
-                Minecraft.getInstance().setScreen(new InitialStartScreen()); 
+                Screen screen = InitialStartScreenBase.getNextScreen();
+                if (screen != null)
+                    Minecraft.getInstance().setScreen(screen); 
             });
         }
     }
@@ -45,8 +47,10 @@ public class CompanionClient {
         if (!InitialStartScreenShouldShow)
             return;
 
-        if (DEBUG_KEYMAP.consumeClick())
-            Minecraft.getInstance().setScreen(new InitialStartScreen());
+        if (DEBUG_KEYMAP.consumeClick()) {
+            InitialStartScreenBase.CurrentSetupStage = -1;
+            Minecraft.getInstance().setScreen(InitialStartScreenBase.getNextScreen());
+        }
     }
 
     @SubscribeEvent

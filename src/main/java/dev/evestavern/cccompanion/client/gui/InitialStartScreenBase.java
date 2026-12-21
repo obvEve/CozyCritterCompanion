@@ -1,6 +1,7 @@
 package dev.evestavern.cccompanion.client.gui;
 
 import dev.evestavern.cccompanion.client.InitialStartScreens;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.neoforged.fml.ModList;
@@ -14,7 +15,7 @@ public abstract class InitialStartScreenBase extends Screen {
     }
 
     @Nullable
-    public static InitialStartScreenBase GetNextScreen() {
+    public static InitialStartScreenBase getNextScreen() {
         for (InitialStartScreens screen : InitialStartScreens.values()) {
             if (screen.ordinal() <= CurrentSetupStage) // already setup
                 continue;
@@ -24,10 +25,16 @@ public abstract class InitialStartScreenBase extends Screen {
             if (!ModList.get().isLoaded(screen.getRequiredMod())) // mod isn't loaded, so ignore it
                 continue;
             
-            // return screen.getScreen();
-            return null;
+            return screen.getConstructor().get();
         }
         
         return null;
+    }
+
+    @Override
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    {
+        renderPanorama(graphics, partialTick);
+        super.render(graphics, mouseX, mouseY, partialTick);
     }
 }
