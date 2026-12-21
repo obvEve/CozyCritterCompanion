@@ -24,7 +24,7 @@ public abstract class InitialStartScreenBase extends Screen {
 
             if (!ModList.get().isLoaded(screen.getRequiredMod())) // mod isn't loaded, so ignore it
                 continue;
-            
+
             return screen.getConstructor().get();
         }
         
