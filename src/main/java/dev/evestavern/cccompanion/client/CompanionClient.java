@@ -16,6 +16,8 @@ import net.neoforged.neoforge.event.level.LevelEvent;
 import org.lwjgl.glfw.GLFW;
 import org.slf4j.Logger;
 
+import java.util.Arrays;
+
 // You can use EventBusSubscriber to automatically register all static methods in the class annotated with @SubscribeEvent
 @EventBusSubscriber(modid = CompanionMod.MODID, value = Dist.CLIENT)
 public class CompanionClient {
@@ -25,7 +27,7 @@ public class CompanionClient {
     public static boolean InitialStartScreenShouldShow;
 
     public static void Init() {
-        InitialStartScreenShouldShow = ModList.get().isLoaded("iris") || ModList.get().isLoaded("wildfire_gender");
+        InitialStartScreenShouldShow = Arrays.stream(InitialStartScreens.values()).anyMatch(e -> ModList.get().isLoaded(e.getRequiredMod()));
     }
 
     @SubscribeEvent
