@@ -8,8 +8,10 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
@@ -23,11 +25,13 @@ import java.util.Arrays;
 public class CompanionClient {
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final KeyMapping DEBUG_KEYMAP = new KeyMapping("DEBUG_KEY", GLFW.GLFW_KEY_R, KeyMapping.CATEGORY_CREATIVE);
-    
+
     public static boolean InitialStartScreenShouldShow;
 
-    public static void Init() {
+    public static void Init(ModContainer modContainer) {
         InitialStartScreenShouldShow = Arrays.stream(InitialStartScreens.values()).anyMatch(e -> ModList.get().isLoaded(e.getRequiredMod()));
+        
+        modContainer.registerConfig(ModConfig.Type.CLIENT, ClientConfig.SPEC);
     }
 
     @SubscribeEvent
@@ -40,7 +44,7 @@ public class CompanionClient {
             });
         }
     }
-    
+
     @SubscribeEvent
     public static void onTick(ClientTickEvent.Post event)
     {

@@ -33,7 +33,7 @@ public class CompanionMod {
         // modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
 
         if (FMLEnvironment.dist == Dist.CLIENT)
-            CompanionClient.Init();
+            CompanionClient.Init(modContainer);
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
